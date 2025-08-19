@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Catch the Hearts - For RESTI</title>
+  <title>tangkap hati RESTI</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
     * { touch-action: manipulation; }
@@ -139,8 +139,7 @@
   </style>
 </head>
 <body>
-  <h1 class="game-title">mun hasilna kurang dari 20 <br>
-fiks udah ga cinta ke aku</h1>
+  <h1 class="game-title">mun hasilna kurang dari 5 <br>fiks udah ga cinta ke aku</h1>
   <div class="score">Skor: <span id="score">0</span></div>
 
   <div class="game-area" id="gameArea">
@@ -153,6 +152,7 @@ fiks udah ga cinta ke aku</h1>
   </div>
 
   <button onclick="location.href='ending.html'" class="btn-back">→ Akhiri Cerita Ini</button>
+
   <!-- Hujan digital halus -->
   <div class="rain-small" id="rain"></div>
 
@@ -173,10 +173,9 @@ fiks udah ga cinta ke aku</h1>
     const gameArea = document.getElementById('gameArea');
     const scoreEl = document.getElementById('score');
     let score = 0;
-    let playerPos = (gameArea.offsetWidth - 60) / 2; // center
+    let playerPos = (gameArea.offsetWidth - 60) / 2;
     player.style.left = playerPos + 'px';
 
-    // Update posisi player
     function updatePlayer() {
       player.style.left = playerPos + 'px';
     }
@@ -203,7 +202,7 @@ fiks udah ga cinta ke aku</h1>
       updatePlayer();
     });
 
-    // Swipe untuk kontrol (opsional)
+    // Swipe kontrol
     let touchStartX = 0;
     gameArea.addEventListener('touchstart', (e) => {
       touchStartX = e.touches[0].clientX;
@@ -250,7 +249,35 @@ fiks udah ga cinta ke aku</h1>
           clearInterval(fall);
           score++;
           scoreEl.textContent = score;
-          playSound(); // efek suara (opsional)
+          playSound();
+
+          // 🔥 AUTO-REDIRECT SAAT SKOR >= 5
+          if (score >= 5) {
+            // Tampilkan pesan kemenangan
+            const winMsg = document.createElement('div');
+            winMsg.textContent = '🎉 jago ningan yang, kela dagoan ka web selanjutna';
+            winMsg.style.cssText = `
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              font-size: 2rem;
+              color: #ff00ff;
+              text-shadow: 0 0 10px #ff00ff;
+              z-index: 10;
+              background: rgba(0,0,0,0.7);
+              padding: 20px;
+              border-radius: 10px;
+              text-align: center;
+              animation: fadeIn 0.5s;
+            `;
+            gameArea.appendChild(winMsg);
+
+            // Pindah ke ending.html setelah 2 detik
+            setTimeout(() => {
+              window.location.href = 'ending.html';
+            }, 2000);
+          }
         }
 
         if (pos > gameArea.offsetHeight) {
@@ -260,7 +287,7 @@ fiks udah ga cinta ke aku</h1>
       }, 50);
     }, 1500);
 
-    // Efek suara kecil (opsional)
+    // Efek suara kecil
     function playSound() {
       const audio = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-arcade-retro-jump-205.wav");
       audio.volume = 0.3;
